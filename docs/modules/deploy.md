@@ -15,12 +15,13 @@ Everything needed to run keepers in production and to know where the contracts l
 | `deploy/prometheus/alerts.yml` | Alert rules, checked with `promtool` in CI |
 | `deploy/grafana/sorocron-keeper.json` | Grafana dashboard |
 | `deployments/testnet.json` | Deployed contract addresses, read by the SDK, CLI, keepers and app |
+| `deployments/mainnet.json` | Written by a mainnet deployment: addresses, multisig admin and code hashes |
 
 ## Checks
 
 ```bash
 docker build -f keeper-bot/Dockerfile -t sorocron-keeper .
-node scripts/check-monitoring.mjs      # dashboard and alerts only use exported metrics
+node scripts/check-monitoring.mjs      # dashboard and alerts only use exported metrics; both keepers export the stake gauges
 ```
 
 The release workflow redeploys testnet on every release tag, checks weekly that the registry still exists, and opens a PR updating `deployments/testnet.json` when it redeploys.
@@ -28,4 +29,5 @@ The release workflow redeploys testnet on every release tag, checks weekly that 
 ## Further reading
 
 - [Running a keeper in production](../guides/keeper-deployment.md)
+- [Deploying to mainnet](../guides/mainnet-deployment.md)
 - [Configuration](../configuration.md)
